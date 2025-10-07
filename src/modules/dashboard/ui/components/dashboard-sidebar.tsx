@@ -75,36 +75,7 @@ export const DashboardSidebar = () => {
                 <SidebarMenuItem key={item.href} className="p-0">
                   <SidebarMenuButton
                     className={cn(
-                      "h-14 p-4 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
-                      pathname === item.href &&
-                        "bg-linear-to-r/oklch border-border/10"
-                    )}
-                    isActive={pathname === item.href}
-                    asChild
-                  >
-                    <Link href={item.href}>
-                      <item.icon className="size-5" />
-                      <span className="text-sm font-medium tracking-tight">
-                        {item.label}
-                      </span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarSeparator />
-
-        <SidebarGroup className="p-0">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {secondSection.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    className={cn(
-                      "h-14 p-4 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
+                      "h-12 p-2 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
                       pathname === item.href &&
                         "bg-linear-to-r/oklch border-border/10"
                     )}
@@ -125,9 +96,34 @@ export const DashboardSidebar = () => {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarSeparator />
-
       <SidebarFooter>
+        <SidebarGroup className="p-0">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {secondSection.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton
+                    className={cn(
+                      "h-12 p-2 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
+                      pathname === item.href &&
+                        "bg-linear-to-r/oklch border-border/10"
+                    )}
+                    isActive={pathname === item.href}
+                    asChild
+                  >
+                    <Link href={item.href}>
+                      <item.icon className="size-5" />
+                      <span className="text-sm font-medium tracking-tight">
+                        {item.label}
+                      </span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarSeparator />
         <DashboardUserButton />
       </SidebarFooter>
     </Sidebar>
