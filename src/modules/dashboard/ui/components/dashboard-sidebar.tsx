@@ -1,7 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { BotIcon, StarIcon, VideoIcon } from "lucide-react";
+import { StarIcon } from "lucide-react";
+import { FiDatabase } from "react-icons/fi";
+import { HiOutlineRectangleStack } from "react-icons/hi2";
+import { RiDashboardFill } from "react-icons/ri";
+import { TbPrompt } from "react-icons/tb";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,17 +27,22 @@ import { DashboardUserButton } from "./dashboard-user-button";
 
 const firstSection = [
   {
-    icon: VideoIcon,
-    label: "Prompt Registry",
+    icon: RiDashboardFill,
+    label: "Home",
+    href: "/",
+  },
+  {
+    icon: HiOutlineRectangleStack,
+    label: "Registry",
     href: "/registry",
   },
   {
-    icon: BotIcon,
+    icon: TbPrompt,
     label: "Experimentation",
     href: "/experimentation",
   },
   {
-    icon: BotIcon,
+    icon: FiDatabase,
     label: "Datasets",
     href: "/datasets",
   },
@@ -51,8 +60,8 @@ export const DashboardSidebar = () => {
   const pathname = usePathname();
 
   return (
-    <Sidebar className="bg-card p-0">
-      <SidebarHeader className="p-0">
+    <Sidebar className="p-0">
+      <SidebarHeader className="p-0 h-14">
         <Link href={"/"} className="flex items-center gap-2 p-2">
           <Image
             src={"/logo.svg"}
@@ -61,7 +70,7 @@ export const DashboardSidebar = () => {
             width={36}
             className="invert"
           />
-          <p className="text-lg font-semibold">MINI INTELLECT</p>
+          <p className="text-lg font-medium">MINI INTELLECT</p>
         </Link>
       </SidebarHeader>
 
@@ -75,14 +84,13 @@ export const DashboardSidebar = () => {
                 <SidebarMenuItem key={item.href} className="p-0">
                   <SidebarMenuButton
                     className={cn(
-                      "h-12 p-2 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
+                      "h-12 p-4 hover:bg-card hover:border-r-4 hover:border-primary transition-all duration-200 uppercase",
                       pathname === item.href &&
-                        "bg-linear-to-r/oklch border-border/10"
+                        "bg-card border-r-4 border-primary"
                     )}
-                    isActive={pathname === item.href}
                     asChild
                   >
-                    <Link href={item.href}>
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon className="size-5" />
                       <span className="text-sm font-medium tracking-tight">
                         {item.label}
@@ -104,14 +112,14 @@ export const DashboardSidebar = () => {
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     className={cn(
-                      "h-12 p-2 hover:bg-linear-to-r/oklch border border-transparent hover:border-border/10 from-card from-5% via-30% via-card/50 to-card transition-colors duration-200",
+                      "h-12 p-4 hover:bg-card hover:border-r-4 hover:border-primary transition-all duration-200 uppercase",
                       pathname === item.href &&
-                        "bg-linear-to-r/oklch border-border/10"
+                        "bg-card border-r-4 border-primary"
                     )}
                     isActive={pathname === item.href}
                     asChild
                   >
-                    <Link href={item.href}>
+                    <Link href={item.href} className="flex items-center gap-3">
                       <item.icon className="size-5" />
                       <span className="text-sm font-medium tracking-tight">
                         {item.label}

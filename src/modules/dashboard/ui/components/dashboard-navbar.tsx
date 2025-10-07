@@ -27,7 +27,7 @@ export const DashboardNavbar = () => {
   return (
     <>
       <DashboardCommand open={commandOpen} setOpen={setCommandOpen} />
-      <nav className="flex px-4 gap-x-2 py-3">
+      <nav className="fixed flex items-center bg-background gap-x-2 px-2 h-[57px] border-b w-full">
         <Button className="size-9" variant={"ghost"} onClick={toggleSidebar}>
           {state === "collapsed" || isMobile ? (
             <PanelLeftIcon className="size-4" />

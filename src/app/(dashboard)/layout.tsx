@@ -12,7 +12,7 @@ const Layout = ({ children }: Props) => {
       <DashboardSidebar />
       <main className="flex flex-col h-screen w-screen">
         <DashboardNavbar />
-        {children}
+        <div className="pt-[57px]">{children}</div>
       </main>
     </SidebarProvider>
   );

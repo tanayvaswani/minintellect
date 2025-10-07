@@ -47,7 +47,7 @@ export const DashboardUserButton = () => {
   if (isMobile) {
     return (
       <Drawer>
-        <DrawerTrigger className="border border-border/10 p-3 w-full flex items-center justify-start bg-black/5 hover:bg-black/10 overflow-hidden gap-3">
+        <DrawerTrigger className="border border-border/10 p-3 w-full flex items-center justify-start hover:bg-card overflow-hidden gap-3">
           {data.user.image ? (
             <Avatar>
               <AvatarImage src={data.user.image} />
@@ -88,7 +88,7 @@ export const DashboardUserButton = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="border border-border/10 p-3 w-full flex items-center justify-start bg-black/5 hover:bg-black/10 overflow-hidden gap-3">
+      <DropdownMenuTrigger className="border border-border/10 p-3 w-full flex items-center justify-start hover:bg-card overflow-hidden gap-3">
         {data.user.image ? (
           <Avatar>
             <AvatarImage src={data.user.image} />
