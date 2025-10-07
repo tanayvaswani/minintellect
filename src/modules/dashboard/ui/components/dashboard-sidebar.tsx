@@ -62,7 +62,7 @@ export const DashboardSidebar = () => {
   return (
     <Sidebar className="p-0">
       <SidebarHeader className="p-0 h-14">
-        <Link href={"/"} className="flex items-center gap-2 p-2">
+        <Link href={"/"} className="flex items-center gap-2 py-2.5 px-3">
           <Image
             src={"/logo.svg"}
             alt={"logo"}
@@ -70,7 +70,7 @@ export const DashboardSidebar = () => {
             width={36}
             className="invert"
           />
-          <p className="text-lg font-medium">MINI INTELLECT</p>
+          <p className="text-lg font-semibold">MINI INTELLECT</p>
         </Link>
       </SidebarHeader>
 
@@ -84,9 +84,9 @@ export const DashboardSidebar = () => {
                 <SidebarMenuItem key={item.href} className="p-0">
                   <SidebarMenuButton
                     className={cn(
-                      "h-12 p-4 hover:bg-card hover:border-r-4 hover:border-primary transition-all duration-200 uppercase",
+                      "h-14 p-4 hover:bg-gradient-to-tl hover:from-primary/10 hover:to-card transition-all duration-300 uppercase",
                       pathname === item.href &&
-                        "bg-card border-r-4 border-primary"
+                        "bg-gradient-to-tl from-primary/10 to-card border-r-4 border-primary"
                     )}
                     asChild
                   >
@@ -112,9 +112,9 @@ export const DashboardSidebar = () => {
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     className={cn(
-                      "h-12 p-4 hover:bg-card hover:border-r-4 hover:border-primary transition-all duration-200 uppercase",
+                      "h-14 p-4 hover:bg-gradient-to-tl hover:from-primary/10 hover:to-card transition-all duration-300 uppercase",
                       pathname === item.href &&
-                        "bg-card border-r-4 border-primary"
+                        "bg-gradient-to-tl from-primary/10 to-card border-r-4 border-primary"
                     )}
                     isActive={pathname === item.href}
                     asChild
