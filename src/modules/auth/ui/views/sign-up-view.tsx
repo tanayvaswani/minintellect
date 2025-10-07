@@ -99,7 +99,7 @@ export const SignUpView = () => {
   };
 
   return (
-    <Card className="overflow-hidden p-0 border-none">
+    <Card className="overflow-hidden p-0 border-none fixed w-full top-0">
       <CardContent className="grid p-0 md:grid-cols-2">
         <div className="flex flex-col items-center justify-center w-full min-h-svh">
           <Form {...form}>
@@ -243,10 +243,16 @@ export const SignUpView = () => {
           )}
         </div>
 
-        <div className="bg-radial from-primary to-primary/60 relative hidden md:flex flex-col gap-y-4 items-center justify-center text-black">
-          <img src={"logo.svg"} alt={"logo"} className="h-[92px] w-[92px]" />
-          <p className="text-2xl font-semibold">Mini Intellect</p>
-          <p className="text-sm font-light text-center">
+        <div className="bg-radial from-primary/5 to-card relative hidden md:flex flex-col gap-y-4 items-center justify-center min-h-svh border-l">
+          <img
+            src={"logo.svg"}
+            alt={"logo"}
+            className="h-[92px] w-[92px] invert"
+          />
+          <p className="text-2xl font-semibold uppercase text-white">
+            Mini Intellect
+          </p>
+          <p className="text-sm font-light text-center uppercase text-white">
             Welcome to Mini Intellect, Inc.
           </p>
         </div>
