@@ -61,7 +61,7 @@ export const DashboardSidebar = () => {
             width={36}
             className="invert"
           />
-          <p className="text-2xl font-semibold">Personae AI</p>
+          <p className="text-2xl font-semibold">Mini Intellect</p>
         </Link>
       </SidebarHeader>
       <div className="px-4 py-2">
