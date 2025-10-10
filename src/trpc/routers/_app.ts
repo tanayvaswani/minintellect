@@ -1,19 +1,9 @@
-import { z } from "zod";
+import { registryRouter } from "@/modules/registry/server/procedure";
 
-import { baseProcedure, createTRPCRouter } from "../init";
+import { createTRPCRouter } from "../init";
 
 export const appRouter = createTRPCRouter({
-  hello: baseProcedure
-    .input(
-      z.object({
-        text: z.string(),
-      })
-    )
-    .query((opts) => {
-      return {
-        greeting: `hello ${opts.input.text}`,
-      };
-    }),
+  registry: registryRouter,
 });
 
 export type AppRouter = typeof appRouter;
