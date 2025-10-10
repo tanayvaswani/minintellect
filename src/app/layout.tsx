@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ThemeProvider } from "@/providers/theme-provider";
+import { TRPCReactProvider } from "@/trpc/client";
 
 import "./globals.css";
 
@@ -15,7 +16,7 @@ interface Props {
 
 const Layout = ({ children }: Readonly<Props>) => {
   return (
-    <>
+    <TRPCReactProvider>
       <html lang="en" suppressHydrationWarning>
         <body>
           <ThemeProvider
@@ -28,7 +29,7 @@ const Layout = ({ children }: Readonly<Props>) => {
           </ThemeProvider>
         </body>
       </html>
-    </>
+    </TRPCReactProvider>
   );
 };
 
