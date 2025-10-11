@@ -26,7 +26,7 @@ export const RegistryView = () => {
   );
 
   return (
-    <div className="flex-1 pb-4 px-4 md:px-8 flex flex-col gap-y-4">
+    <div className="flex-1 flex flex-col">
       <DataTable
         data={data.items}
         columns={columns}
@@ -40,9 +40,7 @@ export const RegistryView = () => {
       {data.items.length === 0 && (
         <EmptyState
           title={"Create your first registry"}
-          description={
-            "Create your first registry to start saving prompts in it"
-          }
+          description={"Create your first registry to start saving prompts"}
         />
       )}
     </div>
