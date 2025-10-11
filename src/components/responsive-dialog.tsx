@@ -37,9 +37,11 @@ export const ResponsiveDialog = ({
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
         <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>{title}</DrawerTitle>
-            <DrawerDescription>{description}</DrawerDescription>
+          <DrawerHeader className="border-b">
+            <DrawerTitle className="uppercase">{title}</DrawerTitle>
+            <DrawerDescription className="uppercase">
+              {description}
+            </DrawerDescription>
           </DrawerHeader>
           <div className="p-4">{children}</div>
         </DrawerContent>
@@ -51,8 +53,10 @@ export const ResponsiveDialog = ({
     <Dialog open={open}>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle className="uppercase">{title}</DialogTitle>
+          <DialogDescription className="uppercase">
+            {description}
+          </DialogDescription>
         </DialogHeader>
         {children}
       </DialogContent>
