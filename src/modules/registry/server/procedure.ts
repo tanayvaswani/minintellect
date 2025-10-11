@@ -4,9 +4,9 @@ import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { db } from "@/db";
 import { registry } from "@/db/schema";
+import { TRPCError } from "@trpc/server";
 
 import { registryInsertSchema, registryUpdateSchema } from "../schema";
-import { TRPCError } from "@trpc/server";
 
 export const registryRouter = createTRPCRouter({
   create: protectedProcedure
@@ -86,5 +86,20 @@ export const registryRouter = createTRPCRouter({
         id: z.string(),
       })
     )
-    .mutation(async ({ ctx, input }) => {}),
+    .mutation(async ({ ctx, input }) => {
+      const [removedRegistry] = await db
+        .delete(registry)
+        .where(
+          and(eq(registry.id, input.id), eq(registry.userId, ctx.auth.user.id))
+        )
+        .returning();
+      if (!removedRegistry) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Registry not found",
+        });
+      }
+
+      return removedRegistry;
+    }),
 });
