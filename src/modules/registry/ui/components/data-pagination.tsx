@@ -1,3 +1,5 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 interface Props {
@@ -19,7 +21,7 @@ export const DataPagination = ({ page, totalPages, onPageChange }: Props) => {
           size={"sm"}
           onClick={() => onPageChange(Math.max(1, page - 1))}
         >
-          PREVIOUS
+          <ChevronLeftIcon className="h-4 w-4" /> PREVIOUS
         </Button>
         <Button
           disabled={page === totalPages || totalPages === 0}
@@ -27,7 +29,7 @@ export const DataPagination = ({ page, totalPages, onPageChange }: Props) => {
           size={"sm"}
           onClick={() => onPageChange(Math.max(totalPages, page + 1))}
         >
-          NEXT
+          NEXT <ChevronRightIcon className="h-4 w-4" />
         </Button>
       </div>
     </div>
