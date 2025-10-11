@@ -16,10 +16,11 @@ export const NewRegistryDialog = ({
       open={open}
       onOpenChange={onOpenChange}
     >
-      <RegistryForm
+      {/* <RegistryForm
         onSuccess={() => onOpenChange(false)}
         onCancel={() => onOpenChange(false)}
-      />
+      /> */}
+      hello
     </ResponsiveDialog>
   );
 };
