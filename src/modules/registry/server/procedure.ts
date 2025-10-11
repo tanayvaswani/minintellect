@@ -44,7 +44,17 @@ export const registryRouter = createTRPCRouter({
         id: z.string(),
       })
     )
-    .query(async () => {}),
+    .query(async ({ ctx, input }) => {
+      const [existingRegistry] = await db
+        .select({ ...getTableColumns(registry) })
+        .from(registry)
+        .where(
+          and(eq(registry.userId, ctx.auth.user.id), eq(registry.id, input.id))
+        )
+        .orderBy(desc(registry.createdAt));
+
+      return existingRegistry;
+    }),
   update: protectedProcedure
     .input(registryInsertSchema)
     .mutation(async ({ ctx, input }) => {}),
