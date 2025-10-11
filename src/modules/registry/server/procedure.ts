@@ -1,11 +1,12 @@
+import { and, desc, eq, getTableColumns } from "drizzle-orm";
 import { z } from "zod";
 
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 import { db } from "@/db";
 import { registry } from "@/db/schema";
 
-import { registryInsertSchema } from "../schema";
-import { and, desc, eq, getTableColumns } from "drizzle-orm";
+import { registryInsertSchema, registryUpdateSchema } from "../schema";
+import { TRPCError } from "@trpc/server";
 
 export const registryRouter = createTRPCRouter({
   create: protectedProcedure
@@ -50,14 +51,35 @@ export const registryRouter = createTRPCRouter({
         .from(registry)
         .where(
           and(eq(registry.userId, ctx.auth.user.id), eq(registry.id, input.id))
-        )
-        .orderBy(desc(registry.createdAt));
+        );
+      if (!existingRegistry) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Registry not found",
+        });
+      }
 
       return existingRegistry;
     }),
   update: protectedProcedure
-    .input(registryInsertSchema)
-    .mutation(async ({ ctx, input }) => {}),
+    .input(registryUpdateSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [updatedRegistry] = await db
+        .update(registry)
+        .set(input)
+        .where(
+          and(eq(registry.id, input.id), eq(registry.userId, ctx.auth.user.id))
+        )
+        .returning();
+      if (!updatedRegistry) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Registry not found",
+        });
+      }
+
+      return updatedRegistry;
+    }),
   remove: protectedProcedure
     .input(
       z.object({
