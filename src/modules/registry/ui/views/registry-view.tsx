@@ -51,7 +51,7 @@ export const RegistryViewLoading = () => {
   return (
     <LoadingState
       title={"Loading registries"}
-      description={"This may take a few seconds..."}
+      description={"This may take a few seconds"}
     />
   );
 };
@@ -60,7 +60,7 @@ export const RegistryViewError = () => {
   return (
     <ErrorState
       title={"Something went wrong while loading registries"}
-      description={"Please try again."}
+      description={"Please try again"}
     />
   );
 };
