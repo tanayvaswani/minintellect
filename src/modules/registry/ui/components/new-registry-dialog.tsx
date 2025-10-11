@@ -1,5 +1,7 @@
 import { ResponsiveDialog } from "@/components/responsive-dialog";
 
+import { RegistryForm } from "./registry-form";
+
 interface NewRegistryDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -16,11 +18,10 @@ export const NewRegistryDialog = ({
       open={open}
       onOpenChange={onOpenChange}
     >
-      {/* <RegistryForm
+      <RegistryForm
         onSuccess={() => onOpenChange(false)}
         onCancel={() => onOpenChange(false)}
-      /> */}
-      hello
+      />
     </ResponsiveDialog>
   );
 };

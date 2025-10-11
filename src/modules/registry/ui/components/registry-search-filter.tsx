@@ -11,7 +11,7 @@ export const RegistrySearchFilters = () => {
     <div className="relative">
       <Input
         placeholder={"Filter by name"}
-        className={"h-9 bg-muted-foreground w-[300px] pl-7"}
+        className={"h-9 bg-muted-foreground w-[180px] md:w-[300px] pl-7"}
         value={filters.search}
         onChange={(event) => setFilters({ search: event.target.value })}
       />
