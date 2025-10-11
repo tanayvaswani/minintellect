@@ -9,6 +9,9 @@ import { columns } from "../components/columns";
 import { useRegistryFilters } from "../../hooks/use-registry-filters";
 import { DataPagination } from "../components/data-pagination";
 import { DataTable } from "../components/data-table";
+import { ErrorState } from "@/components/error-state";
+import { EmptyState } from "@/components/empty-state";
+import { LoadingState } from "@/components/loading-state";
 
 export const RegistryView = () => {
   const [filters, setFilters] = useRegistryFilters();
