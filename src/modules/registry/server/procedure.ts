@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { registry } from "@/db/schema";
 
 import { registryInsertSchema } from "../schema";
+import { and, desc, eq, getTableColumns } from "drizzle-orm";
 
 export const registryRouter = createTRPCRouter({
   create: protectedProcedure
@@ -17,7 +18,26 @@ export const registryRouter = createTRPCRouter({
 
       return createdRegistry;
     }),
-  getMany: protectedProcedure.query(async () => {}),
+  getMany: protectedProcedure
+    .input(
+      z.object({
+        status: z.enum(["active", "archived"]).default("active"),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const registries = await db
+        .select({ ...getTableColumns(registry) })
+        .from(registry)
+        .where(
+          and(
+            eq(registry.userId, ctx.auth.user.id),
+            eq(registry.status, input.status)
+          )
+        )
+        .orderBy(desc(registry.createdAt));
+
+      return registries;
+    }),
   getOne: protectedProcedure
     .input(
       z.object({
