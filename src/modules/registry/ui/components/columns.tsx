@@ -37,10 +37,21 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
     enableHiding: false,
   },
   {
+    accessorKey: "id",
+    header: "ID",
+    cell: ({ row }) => (
+      <div className="flex items-center">
+        <Badge variant={"secondary"} className="text-xs truncate">
+          {row.original.id}
+        </Badge>
+      </div>
+    ),
+  },
+  {
     accessorKey: "name",
     header: "Registry",
     cell: ({ row }) => (
-      <div className="flex items-center gap-x-2">
+      <div className="flex items-center">
         <span className="capitalize text-muted-foreground">
           {row.original.name}
         </span>
