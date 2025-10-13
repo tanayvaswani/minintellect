@@ -48,13 +48,13 @@ const firstSection = [
   },
 ];
 
-const secondSection = [
-  {
-    icon: StarIcon,
-    label: "Upgrade",
-    href: "/upgrade",
-  },
-];
+// const secondSection = [
+//   {
+//     icon: StarIcon,
+//     label: "Upgrade",
+//     href: "/upgrade",
+//   },
+// ];
 
 export const DashboardSidebar = () => {
   const pathname = usePathname();
@@ -105,7 +105,7 @@ export const DashboardSidebar = () => {
       </SidebarContent>
 
       <SidebarFooter>
-        <SidebarGroup className="p-0">
+        {/* <SidebarGroup className="p-0">
           <SidebarGroupContent>
             <SidebarMenu>
               {secondSection.map((item) => (
@@ -130,7 +130,7 @@ export const DashboardSidebar = () => {
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
-        </SidebarGroup>
+        </SidebarGroup> */}
         <SidebarSeparator />
         <DashboardUserButton />
       </SidebarFooter>
