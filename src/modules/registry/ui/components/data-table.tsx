@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   ColumnDef,
   flexRender,
@@ -37,6 +38,9 @@ export function DataTable<TData, TValue>({
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow key={headerGroup.id} className="hover:bg-transparent">
+            <TableHead>
+              <Checkbox id={headerGroup.id} />
+            </TableHead>
             {headerGroup.headers.map((header) => {
               return (
                 <TableHead key={header.id}>
@@ -62,6 +66,9 @@ export function DataTable<TData, TValue>({
               onClick={() => onRowClick?.(row.original)}
               className="cursor-pointer"
             >
+              <TableCell>
+                <Checkbox id={`table-checkbox-${row.id}`} />
+              </TableCell>
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
