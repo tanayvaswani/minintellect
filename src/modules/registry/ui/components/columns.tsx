@@ -52,7 +52,7 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
     header: "Description",
     cell: ({ row }) => (
       <div className="flex items-center gap-x-2">
-        <span className="font-light text-muted-foreground">
+        <span className="font-light text-muted-foreground truncate">
           {row.original.description ?? ""}
         </span>
       </div>
