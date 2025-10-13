@@ -41,7 +41,10 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
     header: "ID",
     cell: ({ row }) => (
       <div className="flex items-center">
-        <Badge variant={"secondary"} className="text-xs truncate">
+        <Badge
+          variant={"secondary"}
+          className="text-xs truncate bg-orange-900 text-orange-200"
+        >
           {row.original.id}
         </Badge>
       </div>
@@ -49,7 +52,7 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
   },
   {
     accessorKey: "name",
-    header: "Registry",
+    header: "Name",
     cell: ({ row }) => (
       <div className="flex items-center">
         <span className="capitalize text-muted-foreground">
@@ -77,8 +80,8 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
         className={cn(
           "flex items-center gap-x-2",
           row.original.status == "active"
-            ? "bg-emerald-800 text-emerald-300"
-            : "bg-yellow-900 text-yellow-300"
+            ? "bg-emerald-800 text-emerald-200"
+            : "bg-yellow-900 text-yellow-200"
         )}
       >
         <span className="font-light text-xs uppercase">

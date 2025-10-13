@@ -1,6 +1,5 @@
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   ColumnDef,
   flexRender,
@@ -34,7 +33,7 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <Table>
+    <Table className="border-b">
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow
@@ -64,7 +63,7 @@ export function DataTable<TData, TValue>({
               key={row.id}
               data-state={row.getIsSelected() && "selected"}
               onClick={() => onRowClick?.(row.original)}
-              className="cursor-pointer"
+              className="cursor-pointer bg-gradient-to-b from-zinc-950 to-zinc-900/20"
             >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>
