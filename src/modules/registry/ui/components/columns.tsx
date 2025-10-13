@@ -3,18 +3,47 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { HiDocument } from "react-icons/hi2";
 
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 
 import { RegistryGetOne } from "../../types";
-import { cn } from "@/lib/utils";
 
 export const columns: ColumnDef<RegistryGetOne>[] = [
+  {
+    id: "select",
+    header: ({ table }) => (
+      <Checkbox
+        checked={
+          table.getIsAllPageRowsSelected() ||
+          (table.getIsSomePageRowsSelected() && "indeterminate")
+        }
+        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        onClick={(event) => event.stopPropagation()}
+        type={"button"}
+        aria-label="Select all"
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        onClick={(event) => event.stopPropagation()}
+        type={"button"}
+        aria-label="Select row"
+      />
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  },
   {
     accessorKey: "name",
     header: "Registry",
     cell: ({ row }) => (
       <div className="flex items-center gap-x-2">
-        <span className="font-semibold capitalize">{row.original.name}</span>
+        <span className="capitalize text-muted-foreground">
+          {row.original.name}
+        </span>
       </div>
     ),
   },
@@ -23,7 +52,9 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
     header: "Description",
     cell: ({ row }) => (
       <div className="flex items-center gap-x-2">
-        <span className="font-light">{row.original.description ?? ""}</span>
+        <span className="font-light text-muted-foreground">
+          {row.original.description ?? ""}
+        </span>
       </div>
     ),
   },
@@ -36,7 +67,7 @@ export const columns: ColumnDef<RegistryGetOne>[] = [
           "flex items-center gap-x-2",
           row.original.status == "active"
             ? "bg-emerald-800 text-emerald-300"
-            : "bg-zinc-800 text-zinc-300"
+            : "bg-yellow-900 text-yellow-300"
         )}
       >
         <span className="font-light text-xs uppercase">
